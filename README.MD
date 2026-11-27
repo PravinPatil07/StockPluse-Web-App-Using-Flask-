@@ -1,6 +1,6 @@
 # StockPulse
 
-![StockPulse dashboard](docs/screenshot.jpg)
+![StockPulse dashboard](docs/screenshot.png)
 
 A dark, trading-terminal style stock dashboard built with Flask. It shows live
 quotes, historical candlestick charts, a market watchlist, and symbol search,
