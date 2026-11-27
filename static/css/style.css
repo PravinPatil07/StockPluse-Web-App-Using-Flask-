@@ -1,0 +1,478 @@
+/* ==========================================================================
+   StockPulse — dark trading-terminal theme
+   Loaded after Bootstrap 5. Colors are design tokens on :root.
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --sp-bg: #07111F;
+  --sp-bg-2: #0B1422;
+  --sp-bg-3: #101B2A;
+  --sp-panel: #101C2B;
+  --sp-panel-2: #142233;
+  --sp-border: #253447;
+  --sp-grid: #16233A;
+
+  --sp-text: #E8EEF7;
+  --sp-text-2: #94A3B8;
+  --sp-text-3: #64748B;
+
+  --sp-pos: #00C087;
+  --sp-pos-alt: #22C55E;
+  --sp-neg: #F04452;
+  --sp-neg-alt: #EF4444;
+
+  --sp-accent: #22A6F2;
+  --sp-accent-2: #38BDF8;
+  --sp-volume: #22A6F2;
+  --sp-sma: #F5B700;
+
+  --sp-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --sp-mono: "JetBrains Mono", "Consolas", "Menlo", monospace;
+
+  --sp-radius: 4px;
+  --sp-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --sp-transition: 120ms ease;
+  --sp-nav-h: 52px;
+}
+
+/* ---------- Base ---------- */
+html { scrollbar-color: var(--sp-border) var(--sp-bg); }
+
+body {
+  background: var(--sp-bg);
+  color: var(--sp-text);
+  font-family: var(--sp-font);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(56, 189, 248, 0.3); color: var(--sp-text); }
+
+:focus-visible {
+  outline: 1px solid var(--sp-accent-2);
+  outline-offset: 2px;
+}
+
+/* Thin, unobtrusive scrollbars */
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--sp-border); border-radius: 3px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--sp-text-3); }
+
+/* ---------- Typography helpers ---------- */
+.muted { color: var(--sp-text-2) !important; }
+.muted-2 { color: var(--sp-text-3) !important; }
+.pos { color: var(--sp-pos) !important; }
+.neg { color: var(--sp-neg) !important; }
+.mono, .num { font-family: var(--sp-mono); font-variant-numeric: tabular-nums; }
+.brand {
+  color: var(--sp-accent-2);
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+/* ---------- Top navigation ---------- */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: var(--sp-nav-h);
+  background: var(--sp-bg-2);
+  border-bottom: 1px solid var(--sp-border);
+  box-shadow: var(--sp-shadow);
+}
+
+.topnav .nav-link {
+  color: var(--sp-text-2);
+  padding: 0.35rem 0.6rem;
+  font-size: 12px;
+  border-radius: var(--sp-radius);
+  transition: color var(--sp-transition), background var(--sp-transition);
+}
+.topnav .nav-link:hover { color: var(--sp-text); background: var(--sp-panel-2); }
+.topnav .nav-link.active { color: var(--sp-accent-2); background: var(--sp-panel-2); }
+
+.market-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--sp-text-2);
+  white-space: nowrap;
+}
+.market-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sp-text-3);
+}
+.market-status.is-open::before { background: var(--sp-pos); box-shadow: 0 0 6px var(--sp-pos); }
+.market-status.is-closed::before { background: var(--sp-neg); }
+
+/* ---------- Panels ---------- */
+.panel {
+  background: var(--sp-panel);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius);
+  padding: 10px;
+  box-shadow: var(--sp-shadow);
+}
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sp-border);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--sp-text-2);
+}
+
+/* ---------- Stat blocks ---------- */
+.stat small {
+  display: block;
+  color: var(--sp-text-3);
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+.stat span {
+  font-family: var(--sp-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--sp-text);
+}
+
+/* Quote header */
+.quote-symbol { font-size: 18px; font-weight: 700; }
+.quote-name { color: var(--sp-text-2); font-size: 13px; font-weight: 400; }
+.quote-price {
+  font-family: var(--sp-mono);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.quote-change { font-family: var(--sp-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- Buttons ---------- */
+.btn-tf {
+  background: transparent;
+  border: 1px solid var(--sp-border);
+  color: var(--sp-text-2);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-family: var(--sp-mono);
+  border-radius: 3px;
+  transition: background var(--sp-transition), color var(--sp-transition), border-color var(--sp-transition);
+}
+.btn-tf:hover {
+  color: var(--sp-text);
+  border-color: var(--sp-text-3);
+  background: var(--sp-panel-2);
+}
+.btn-tf.active,
+.btn-tf.active:hover {
+  background: var(--sp-accent);
+  border-color: var(--sp-accent);
+  color: #07111F;
+  font-weight: 600;
+}
+
+.btn-group .btn-tf + .btn-tf { margin-left: -1px; }
+
+.btn-outline-secondary {
+  color: var(--sp-text-2);
+  border-color: var(--sp-border);
+  background: transparent;
+}
+.btn-outline-secondary:hover {
+  color: var(--sp-text);
+  background: var(--sp-panel-2);
+  border-color: var(--sp-text-3);
+}
+
+.btn-outline-info {
+  color: var(--sp-accent-2);
+  border-color: var(--sp-accent);
+  background: transparent;
+}
+.btn-outline-info:hover {
+  color: #07111F;
+  background: var(--sp-accent-2);
+  border-color: var(--sp-accent-2);
+}
+
+.btn-buy {
+  background: var(--sp-pos);
+  border-color: var(--sp-pos);
+  color: #04130D;
+  font-weight: 600;
+}
+.btn-buy:hover { background: var(--sp-pos-alt); border-color: var(--sp-pos-alt); color: #04130D; }
+
+.btn-sell {
+  background: var(--sp-neg);
+  border-color: var(--sp-neg);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-sell:hover { background: var(--sp-neg-alt); border-color: var(--sp-neg-alt); color: #fff; }
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  color: var(--sp-text-3);
+  padding: 0 4px;
+  line-height: 1;
+  border-radius: 3px;
+  transition: color var(--sp-transition), background var(--sp-transition);
+}
+.btn-icon:hover { color: var(--sp-neg); background: rgba(240, 68, 82, 0.12); }
+
+/* ---------- Form controls ---------- */
+.form-control,
+.form-select {
+  background-color: var(--sp-bg-2);
+  border: 1px solid var(--sp-border);
+  color: var(--sp-text);
+  font-size: 12px;
+  border-radius: var(--sp-radius);
+}
+.form-control::placeholder { color: var(--sp-text-3); }
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--sp-bg-2);
+  color: var(--sp-text);
+  border-color: var(--sp-accent-2);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+}
+.form-select option { background: var(--sp-bg-2); color: var(--sp-text); }
+.form-check-input { background-color: var(--sp-bg-2); border-color: var(--sp-border); }
+.form-check-input:checked { background-color: var(--sp-accent); border-color: var(--sp-accent); }
+
+.form-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sp-text-2);
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.form-toggle input { accent-color: var(--sp-accent); margin: 0; }
+
+/* ---------- Search dropdown ---------- */
+.search-wrap { position: relative; }
+.results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1040;
+  background: var(--sp-bg-2);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  max-height: 280px;
+  overflow: auto;
+  display: none;
+}
+.results div {
+  padding: 6px 10px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(37, 52, 71, 0.5);
+  transition: background var(--sp-transition);
+}
+.results div:last-child { border-bottom: none; }
+.results div:hover,
+.results div.is-active { background: var(--sp-panel-2); }
+.results .result-meta { color: var(--sp-text-3); font-size: 11px; }
+
+/* ---------- Watchlist ---------- */
+.wl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--sp-border);
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background var(--sp-transition), border-color var(--sp-transition);
+}
+.wl-row:hover { background: var(--sp-panel-2); }
+.wl-row.active {
+  background: var(--sp-panel-2);
+  border-left-color: var(--sp-accent-2);
+}
+.wl-symbol { font-weight: 600; font-size: 12px; }
+.wl-name {
+  color: var(--sp-text-3);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 130px;
+}
+.wl-price { font-family: var(--sp-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.wl-change { font-family: var(--sp-mono); font-size: 11px; text-align: right; }
+
+.empty-state {
+  padding: 16px;
+  text-align: center;
+  color: var(--sp-text-3);
+  font-size: 12px;
+}
+
+/* ---------- Chart ---------- */
+.chart-container { position: relative; }
+#chart { height: 420px; width: 100%; }
+.chart-footer {
+  color: var(--sp-text-3);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+#status {
+  font-family: var(--sp-mono);
+  font-size: 11px;
+  color: var(--sp-text-2);
+  transition: color var(--sp-transition);
+}
+
+/* ---------- Alerts / notices ---------- */
+.notice {
+  background: var(--sp-panel);
+  border: 1px solid var(--sp-border);
+  border-left: 3px solid var(--sp-accent);
+  border-radius: var(--sp-radius);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--sp-text-2);
+}
+.notice.is-error { border-left-color: var(--sp-neg); color: var(--sp-neg); }
+.notice.is-success { border-left-color: var(--sp-pos); color: var(--sp-pos); }
+
+/* ---------- Skeleton loading ---------- */
+.skeleton {
+  background: linear-gradient(90deg, var(--sp-panel) 25%, var(--sp-panel-2) 50%, var(--sp-panel) 75%);
+  background-size: 200% 100%;
+  animation: sp-shimmer 1.4s ease-in-out infinite;
+  border-radius: 3px;
+  color: transparent !important;
+}
+@keyframes sp-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  * { transition: none !important; }
+}
+
+/* ---------- Tooltips & toasts ---------- */
+.tooltip-inner {
+  background: var(--sp-bg-3);
+  color: var(--sp-text);
+  border: 1px solid var(--sp-border);
+  font-size: 11px;
+}
+.toast {
+  background: var(--sp-panel-2);
+  border: 1px solid var(--sp-border);
+  color: var(--sp-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Tables (financials, orders) ---------- */
+.table-terminal {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--sp-text);
+  --bs-table-border-color: var(--sp-border);
+  font-size: 12px;
+  font-family: var(--sp-mono);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0;
+}
+.table-terminal th {
+  color: var(--sp-text-3);
+  font-family: var(--sp-font);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom-color: var(--sp-border);
+  white-space: nowrap;
+}
+.table-terminal td,
+.table-terminal th { padding: 5px 8px; border-color: var(--sp-border); }
+.table-terminal tbody tr:hover { background: var(--sp-panel-2); }
+.table-terminal td.pos, .table-terminal td.neg { font-weight: 600; }
+
+/* ---------- Mobile bottom nav ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  display: none;
+  background: var(--sp-bg-2);
+  border-top: 1px solid var(--sp-border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav a {
+  flex: 1;
+  text-align: center;
+  color: var(--sp-text-3);
+  font-size: 10px;
+  padding: 6px 0;
+  text-decoration: none;
+}
+.bottom-nav a.active { color: var(--sp-accent-2); }
+
+/* ---------- Layout helpers ---------- */
+.sticky-col {
+  position: sticky;
+  top: calc(var(--sp-nav-h) + 8px);
+  align-self: flex-start;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet: watchlist becomes a drawer-style column below the chart */
+@media (max-width: 991.98px) {
+  #chart { height: 340px; }
+  .sticky-col { position: static; }
+  .quote-price { font-size: 20px; }
+}
+
+/* Mobile: compact dashboard, bottom navigation */
+@media (max-width: 575.98px) {
+  body { font-size: 12px; padding-bottom: 56px; }
+  .topnav .search-wrap { width: 100% !important; order: 3; }
+  .topnav { flex-wrap: wrap; }
+  .panel { padding: 8px; }
+  #chart { height: 260px; }
+  .quote-symbol { font-size: 16px; }
+  .quote-price { font-size: 18px; }
+  .stat small { font-size: 10px; }
+  .stat span { font-size: 12px; }
+  .bottom-nav { display: flex; }
+  .btn-tf { padding: 2px 6px; font-size: 11px; }
+}
+
+/* ---------- Print: keep the chart and quote, drop chrome ---------- */
+@media print {
+  .topnav, .bottom-nav, .btn, .form-control, .form-select, #watch { display: none !important; }
+  body { background: #fff; color: #000; }
+  .panel { border-color: #ccc; box-shadow: none; background: #fff; }
+}
